@@ -17,7 +17,8 @@ from PIL import Image
 
 from acronous_llm.core.code_runner import verify_solution
 from acronous_llm.core.data_analyzer import analyze_text
-from acronous_llm.core.vision_pipeline import DISCLAIMER, downscale_image, is_medical_context
+from acronous_llm.core.vision_pipeline import (DISCLAIMER, analyze_vision, downscale_image,
+                                              fast_features, is_medical_context)
 
 c = json.load(open("acronous_llm/model_catalog.json", encoding="utf-8"))
 assert len(c["candidates"]) >= 8
@@ -38,7 +39,11 @@ assert not bad["ok"] and "AssertionError" in bad["output"]
 print("code OK: pass + fail feedback captured")
 
 img = downscale_image(Image.new("RGB", (2000, 1000), "red"))
-assert img.size == (768, 384)
+assert img.size == (384, 192)
 assert is_medical_context("Is this lesion cancerous?")
 assert DISCLAIMER
-print("vision OK:", img.size, "medical gate active")
+feat = fast_features(img)
+assert feat["dominant_colors"] and "red" in feat["summary"]
+fast = analyze_vision(img, prompt="Describe the image", mode="fast")
+assert fast["ok"] and fast["mode"] == "fast" and fast["description"]
+print("vision OK:", img.size, "medical gate active, fast path", len(fast["description"]), "chars")

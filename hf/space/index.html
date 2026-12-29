@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Acronous LLM — Runtime Profile</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; max-width: 860px;
+         margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1b1f2a; }
+  h1 { margin-bottom: 4px; }
+  .tag { color: #5b6478; font-size: 0.95rem; }
+  pre { background: #f4f6fa; padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .card { border: 1px solid #e2e6ef; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+  a { color: #2d5be3; }
+</style>
+</head>
+<body>
+<h1>Acronous LLM</h1>
+<p class="tag">Self-hosted, benchmark-driven open-source LLM runtime · India</p>
+
+<div class="card">
+  <strong>Honest lineage:</strong> Acronous v0.1 is a <em>runtime profile + orchestration layer</em>,
+  not trained foundation-model weights. Base model: <code>Qwen/Qwen3.5-2B</code> (Apache 2.0).
+</div>
+
+<h2>Run locally (free, self-hosted)</h2>
+<pre><code>ollama run hriteshkumarpatro/acronous</code></pre>
+
+<h2>What is included</h2>
+<ul>
+  <li>Benchmark-driven auto-upgrading model registry for local Ollama tags</li>
+  <li>Hybrid BM25 + dense RAG behind a confidence gate, knowledge graph, episodic memory</li>
+  <li>Agentic state machine, MCP JSON-RPC 2.0 server/client, private VPS folder workspace</li>
+  <li>6 fixed CPU probes for groundedness, abstention, code, and Indic queries</li>
+</ul>
+
+<h2>Registry links</h2>
+<ul>
+  <li><a href="https://github.com/hriteshkumarpatro-design/Acronous-LLM">GitHub — Acronous-LLM</a></li>
+  <li><a href="https://ollama.com/hriteshkumarpatro/acronous">Ollama — hriteshkumarpatro/acronous</a></li>
+  <li><a href="https://huggingface.co/Acronous/Acronous-LLM-Profile">Hugging Face — Acronous-LLM-Profile</a></li>
+  <li><a href="https://huggingface.co/datasets/Acronous/indic-folder-instruct">Hugging Face — indic-folder-instruct</a></li>
+</ul>
+<p class="tag">Built by Hritesh Kumar Patro / Acronous · Apache-2.0</p>
+</body>
+</html>

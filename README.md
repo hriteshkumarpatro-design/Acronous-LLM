@@ -11,7 +11,7 @@
 - **Verified code solving** — `core/code_runner.py` runs generated Python in a restricted subprocess against test cases and feeds real failures back for repair (`POST /v1/code/solve`, synchronous or async job). External execution feedback is the reliable form of LLM self-correction.
 - **Fully self-hosted policy** — all inference goes to your own Ollama; no Workers AI, Gemini, OpenRouter, or metered model APIs. Internet search is data fetching only.
 - **Shared brain** — hybrid BM25 + dense RAG behind a confidence gate, extractive "I don't know" fast path, 32-domain autonomous internet learning with a `KnowledgeGraph`, bounded dataset distillation (`self_trainer.py`), and optional GPU LoRA in a later stage.
-- **Agentic runtime** — LangGraph-compatible state machine (deterministic fallback), A2A/Crew-style roles, bounded tool registry, MCP JSON-RPC 2.0 server + client, SQLite memory/vectors/traces, VPS folder workspace with quotas.
+- **Agentic runtime** — LangGraph-compatible state machine (deterministic fallback), A2A/Crew-style roles, bounded tool registry, MCP JSON-RPC 2.0 server + client, SQLite memory/vectors/traces, inline read-only folder analysis (no public VPS folder storage).
 - **CPU-first engineering** — static system prompt for Ollama KV-cache reuse, pinned `num_ctx=4096`, one loaded model, `keep_alive=24h`, 900ms search cap, `think:false` where required, and measured per-model sampling budgets.
 
 ## Quick start (zero paid services)

@@ -26,7 +26,7 @@ Everything you need to paste is prepared below.
 **Intended use:** Evaluating groundedness, abstention, Indic capability, and CPU-safe latency of small open-weight models for Indian self-hosted deployments.
 
 **Related model / runtime (add under Models / Use Cases in the EOI addendum):**
-> Acronous LLM Runtime Profile v0.1 — self-hosted, benchmark-driven open-source LLM runtime with an auto-upgrading Ollama model registry, hybrid BM25+dense RAG behind a confidence gate, episodic memory, MCP JSON-RPC 2.0, and a private-VPS folder workspace. Base model Qwen3.5-2B (Apache 2.0); no base weights trained by Acronous in v0.1.
+> Acronous LLM Runtime Profile v0.1 — self-hosted, benchmark-driven open-source LLM runtime with an auto-upgrading Ollama model registry, hybrid BM25+dense RAG behind a confidence gate, episodic memory, MCP JSON-RPC 2.0, and inline read-only folder analysis (no public VPS folder storage). Base model Qwen3.5-2B (Apache 2.0); no base weights trained by Acronous in v0.1.
 > GitHub: https://github.com/hriteshkumarpatro-design/Acronous-LLM
 > Ollama: https://ollama.com/hriteshkumarpatro/acronous
 > Hugging Face: https://huggingface.co/Acronous/Acronous-LLM-Profile

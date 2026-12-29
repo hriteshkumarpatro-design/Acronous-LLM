@@ -19,11 +19,9 @@ All runtime intelligence, folder storage, MCP, observability, and workflow autom
 
 Enable optional services only on larger hardware via `docker compose --profile agentic` (default VPS memory budget is unchanged).
 
-## VPS Folder Workspace (fixed storage)
-- Root: `DATA_DIR/folders/<safe_user_key>/<folder_name>/` on the VPS.
-- AI both **analyzes** uploaded/VPS folders and **creates real folders + files** on the VPS. Clients browse them and can download a VPS-built zip; no folder runtime runs on user devices.
-- Strict quotas: 2GB global, 256MB/user, 50 folders/user, 200 files/folder, 256KB/file, 40GB free-disk floor, LRU pruning, path-traversal protection. Exhaustion → HTTP `507 storage_limit`.
-- `user_key` is derived server-side from identity; entitlements sync into `DATA_DIR/agentic/entitlements.db` via `X-Acronous-Sync-Secret`.
+## Inline Folder Analysis (no public VPS storage)
+- VPS folder storage and creation were removed. The VPS is a private brain/automation layer, never public cloud storage.
+- `POST /v1/agentic/folder/analyze` analyzes inline text/code files in-memory only; no files are written to the VPS.
 
 ## Speed architecture (do not regress)
 - `SYSTEM_PROMPT` in `core/llm.py` is **static and byte-identical** so Ollama's prefix KV-cache stays warm. Dynamic context is injected after stable history.

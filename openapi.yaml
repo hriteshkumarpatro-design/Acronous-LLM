@@ -94,7 +94,7 @@ paths:
         "200": { description: JSON-RPC response }
   /v1/agentic/capabilities:
     get:
-      summary: Agentic capability + VPS folder quota summary
+      summary: Agentic capability summary
       responses:
         "200": { description: Capability map }
   /v1/agentic/traces:

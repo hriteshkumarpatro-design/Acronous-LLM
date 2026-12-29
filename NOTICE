@@ -22,7 +22,7 @@ Modifications made by Acronous
 * Pinned CPU-safe parameters (temperature, num_ctx, keep_alive, think:false).
 * Benchmark-driven model registry and candidate catalog.
 * Retrieval-augmented generation, knowledge graph, autonomous learning,
-  MCP server/client, and VPS folder workspace.
+  MCP server/client, and inline read-only folder analysis.
 
 Apache 2.0 requires that redistributions of derived works retain the base
 model's license and copyright notices and state significant changes. When

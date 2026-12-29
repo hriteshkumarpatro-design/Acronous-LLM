@@ -53,7 +53,9 @@ It promotes the new model **only if** it passes all gates and beats the champion
 |---|---|
 | GitHub | `hriteshkumarpatro-design/Acronous-LLM` (v0.1.0 released) |
 | Ollama user library | **Live:** `ollama run hriteshkumarpatro/acronous` — https://ollama.com/hriteshkumarpatro/acronous |
-| Hugging Face | `Acronous` organization — profile, dataset, CPU demo Space (cards in `hf/`) |
+| Hugging Face | `Acronous` org — [model profile](https://huggingface.co/Acronous/Acronous-LLM-Profile), [dataset](https://huggingface.co/datasets/Acronous/indic-folder-instruct), [demo Space](https://huggingface.co/spaces/Acronous/acronous-runtime-demo) |
+| PyPI | [`pip install acronous`](https://pypi.org/project/acronous/0.1.0/) |
+| npm | [`npm i acronous`](https://www.npmjs.com/package/acronous) (JS SDK in `sdk/js/`) |
 | Python SDK / API | `GET /v1/models/active`, `/v1/chat`, `/v1/mcp` (see [openapi.yaml](openapi.yaml)) |
 
 ## Documentation

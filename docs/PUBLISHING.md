@@ -48,8 +48,8 @@ Add topics `llm`, `ollama`, `self-hosted`, `indic-ai`, `agentic-ai`, `rag`, enab
    huggingface-cli upload Acronous/indic-folder-instruct .\data\clean.jsonl
    ```
 
-## 4. Other registrations (₹0)
-- **PyPI:** `python -m build && twine upload dist/*` for `acronous` SDK.
-- **npm:** `npm publish --access public` for `acronous`.
-- **Ollama Community Integrations:** PR to `github.com/ollama/ollama` README.
-- **IndiaAI / AIKosh / BHASHINI:** apply as an Indian self-hosted runtime / dataset contributor.
+## 4. Other registrations (completed / prepared)
+- **PyPI — live:** `acronous==0.1.0` at https://pypi.org/project/acronous/0.1.0/ (`python -m build && python -m twine upload dist/*`).
+- **npm — `acronous` JS SDK** in `sdk/js/`: `npm stage publish . --access public`, then `npm stage approve <id>` (npm 2026 staging + 2FA proof-of-presence for new names).
+- **Ollama Community Integrations — PR opened:** https://github.com/ollama/ollama/pull/21045
+- **IndiaAI / AIKosh / BHASHINI:** ready-to-paste submission dossier in [INDIA-APPLICATIONS.md](INDIA-APPLICATIONS.md) (requires your OTP + entity documents).

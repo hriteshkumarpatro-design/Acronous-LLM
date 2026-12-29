@@ -26,5 +26,5 @@ jobs:
           assert r.active()['models']['chat']
           print('registry smoke ok')
           "
-      - run: pip install pillow
+      - run: pip install pillow numpy
       - run: python evals/smoke.py

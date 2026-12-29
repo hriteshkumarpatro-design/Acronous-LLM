@@ -58,8 +58,8 @@ class VisionEngine:
         except Exception:
             pass
 
-    def analyze_image(self, image):
-        """Analyze image — uses LLM vision if available, falls back to local ViT."""
+    def analyze_image(self, image, prompt=""):
+        """Analyze image — CPU-safe native pipeline first, then compat/ViT fallback."""
         if isinstance(image, str):
             try:
                 if image.startswith("data:image"):
@@ -70,6 +70,20 @@ class VisionEngine:
                 return {"error": "Cannot load image"}
         if not isinstance(image, Image.Image):
             image = Image.open(io.BytesIO(image))
+
+        # CPU-safe pipeline: <=768px downscale + native /api/chat + medical gate
+        try:
+            from acronous_llm.core.vision_pipeline import analyze_vision
+            vp = analyze_vision(image, prompt=prompt)
+            if vp.get("ok"):
+                results = {"format": getattr(image, 'format', None), "size": image.size,
+                           "mode": image.mode, **vp}
+                results["description"] = vp.get("description")
+                results["top_label"] = vp.get("description", "")[:100]
+                results["llm_vision"] = True
+                return results
+        except Exception as exc:
+            logger.debug("[VISION] CPU-safe pipeline unavailable: %s", exc)
 
         results = {"format": getattr(image, 'format', None), "size": image.size, "mode": image.mode}
 

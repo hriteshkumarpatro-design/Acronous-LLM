@@ -1672,6 +1672,112 @@ async def models_benchmark(req: ModelBenchmarkRequest):
     return {"ok": True, "started": True, "model": req.model, "role": req.role}
 
 
+# ── CPU-safe vision / dataset analysis / verified code solving ────────────
+class VisionAnalyzeRequest(BaseModel):
+    image_base64: str
+    prompt: str = ""
+    model: Optional[str] = None
+
+
+class DataAnalyzeRequest(BaseModel):
+    text: Optional[str] = None
+    format: str = "csv"
+    file: Optional[str] = None
+    name: str = "dataset"
+
+
+class CodeSolveRequest(BaseModel):
+    problem: str
+    test_code: str = ""
+    cases: Optional[List[str]] = None
+    max_rounds: int = 3
+    background: bool = False
+
+
+_CODE_JOBS: Dict[str, Dict[str, Any]] = {}
+_CODE_JOBS_LOCK = threading.Lock()
+
+
+@app.post("/v1/vision/analyze")
+async def vision_analyze(req: VisionAnalyzeRequest):
+    """Downscale + native-route vision analysis with medical safety gate."""
+    import base64
+    import io
+    from PIL import Image
+    from acronous_llm.core.vision_pipeline import analyze_vision
+
+    raw = str(req.image_base64 or "")
+    if "," in raw and raw.strip().startswith("data:"):
+        raw = raw.split(",", 1)[1]
+    try:
+        image = Image.open(io.BytesIO(base64.b64decode(raw)))
+    except Exception as exc:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "invalid_image", "detail": str(exc)[:120]})
+    res = analyze_vision(image, prompt=req.prompt, model=req.model)
+    res["size_in"] = list(image.size)
+    return res
+
+
+@app.post("/v1/data/analyze")
+async def data_analyze(req: DataAnalyzeRequest):
+    """Deterministic CPU dataset profiling (CSV/TSV/JSON text or VPS folder file)."""
+    import os
+    from acronous_llm.core.data_analyzer import analyze_file, analyze_text
+
+    if req.file:
+        root = os.path.abspath(os.getenv("DATA_DIR", "") or "")
+        target = os.path.abspath(req.file)
+        # Path containment: only files under DATA_DIR are readable
+        if root and not target.startswith(root + os.sep):
+            return JSONResponse(status_code=403, content={"ok": False, "error": "path_outside_data_dir"})
+        return analyze_file(target, req.name)
+    if not req.text:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "missing_input"})
+    return analyze_text(req.text, req.format, req.name)
+
+
+def _run_code_solve(job_id: str, req: CodeSolveRequest):
+    from acronous_llm.core.code_runner import verify_and_repair
+    llm = get_brain().core.llm
+
+    def _generate(prompt: str) -> str:
+        return llm.generate(prompt, task="code")
+
+    try:
+        result = verify_and_repair(
+            req.problem, _generate, test_code=req.test_code,
+            cases=req.cases, max_rounds=max(1, min(5, int(req.max_rounds))),
+        )
+    except Exception as exc:
+        result = {"ok": False, "error": "solve_failed", "detail": str(exc)[:200]}
+    with _CODE_JOBS_LOCK:
+        _CODE_JOBS[job_id] = {"status": "done", **result}
+
+
+@app.post("/v1/code/solve")
+async def code_solve(req: CodeSolveRequest):
+    """Generate -> execute -> feed real failure back -> repair (CPU-only)."""
+    if not str(req.problem or "").strip():
+        return JSONResponse(status_code=400, content={"ok": False, "error": "missing_problem"})
+    import uuid as _uuid
+    job_id = _uuid.uuid4().hex[:16]
+    if req.background:
+        with _CODE_JOBS_LOCK:
+            _CODE_JOBS[job_id] = {"status": "running", "problem": req.problem[:200]}
+        threading.Thread(target=_run_code_solve, args=(job_id, req), daemon=True).start()
+        return {"ok": True, "job_id": job_id, "status": "running"}
+    _run_code_solve(job_id, req)
+    with _CODE_JOBS_LOCK:
+        return _CODE_JOBS.pop(job_id, {"ok": False, "error": "job_missing"})
+
+
+@app.get("/v1/code/jobs/{job_id}")
+async def code_job_status(job_id: str):
+    """Poll an async code verification job."""
+    with _CODE_JOBS_LOCK:
+        return _CODE_JOBS.get(job_id, {"status": "not_found"})
+
+
 @app.post("/v1/mcp")
 async def mcp_endpoint(request: Request,
                        x_api_key: Optional[str] = Header(None, alias="x-api-key"),

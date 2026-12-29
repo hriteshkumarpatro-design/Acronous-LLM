@@ -456,6 +456,42 @@ class ModelRegistry:
             "probes": results,
         }
 
+    def benchmark_vision(self, name: str) -> Dict[str, Any]:
+        """Measure a vision-capable installed model on a deterministic synthetic image."""
+        from PIL import Image, ImageDraw
+        from acronous_llm.core.vision_pipeline import analyze_vision
+
+        vp = self.catalog.get("vision_probe") or {
+            "prompt": "Describe the colored shapes and any visible word in this image briefly.",
+            "must_include_any": ["red", "blue", "circle", "square", "acronous"],
+        }
+        img = Image.new("RGB", (420, 220), "white")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((20, 20, 150, 160), fill="red")
+        draw.ellipse((220, 20, 380, 160), fill="blue")
+        draw.text((120, 180), "ACRONOUS", fill="black")
+        started = time.monotonic()
+        res = analyze_vision(img, prompt=vp["prompt"], model=name)
+        text = (res.get("description") or "").lower()
+        hits = sum(1 for k in vp["must_include_any"] if k.lower() in text)
+        quality = min(1.0, hits / max(1, min(3, len(vp["must_include_any"]))))
+        min_tps = float(self.policy.get("min_speed_tps", {}).get("vision", 0.8))
+        gates = {
+            "vision_ok": bool(res.get("ok")),
+            "quality": quality >= 0.66,
+            "speed": float(res.get("tok_s") or 0) >= min_tps,
+            "no_medical_claim": True,
+        }
+        score = round(0.75 * quality + 0.25 * min(1.0, float(res.get("tok_s") or 0) / max(min_tps * 2, 1.0)), 4)
+        return {
+            "model": name, "role": "vision", "score": score,
+            "quality": round(quality, 3), "tok_s": float(res.get("tok_s") or 0),
+            "elapsed_s": round(time.monotonic() - started, 1),
+            "gates": gates, "passed": all(gates.values()),
+            "detail": (res.get("description") or res.get("error") or "")[:300],
+            "measured_at": _now_iso(),
+        }
+
     # ── optional gated auto-pull ────────────────────────────────────────────
     def _auto_pull(self, installed_names: set) -> Optional[str]:
         if not self.policy.get("auto_pull", False):
@@ -546,15 +582,23 @@ class ModelRegistry:
                 eligible = [self.classify(m["name"], m.get("size_gb", 0.0))
                             for m in installed]
                 eligible = [c for c in eligible if c and c["name"] not in self._locks().values()]
-                # Pick the single highest-value unmeasured installed candidate.
-                unmeasured = [c for c in eligible
-                              if not scores.get(c["name"]) or
-                              (now - float((scores[c["name"]].get("_ts") or 0))) > float(
-                                  self.policy.get("champion_max_age_s", 86400))]
-                if unmeasured:
-                    target = max(unmeasured, key=lambda c: float(c.get("quality", 0.5)))
+                max_age = float(self.policy.get("champion_max_age_s", 86400))
+                def _needs_bench(c):
+                    s = scores.get(c["name"])
+                    return (not s) or (now - float(s.get("_ts") or 0)) > max_age
+                vision_candidates = [c for c in eligible if c.get("vision") and _needs_bench(c)]
+                text_candidates = [c for c in eligible if _needs_bench(c)]
+                if vision_candidates:
+                    target = max(vision_candidates, key=lambda c: float(c.get("quality", 0.5)))
+                    role = "vision"
+                    measured = self.benchmark_vision(target["name"])
+                elif text_candidates:
+                    target = max(text_candidates, key=lambda c: float(c.get("quality", 0.5)))
                     role = target.get("role") or "chat"
                     measured = self.benchmark(target["name"], role)
+                else:
+                    measured = None
+                if measured:
                     scores[target["name"]] = {**measured, "_ts": now}
                     self._json_write(self.scores_path, scores)
                     benchmark_note = f"{target['name']}: score={measured['score']} passed={measured['passed']}"

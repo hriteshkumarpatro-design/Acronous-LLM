@@ -8,12 +8,11 @@ version = "0.1.0"
 description = "Self-hosted, benchmark-driven open-source LLM runtime with MCP and auto-upgrading Ollama models"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
-authors = [{ name = "Hritesh Kumar Patro", email = "acronous@acronous.com" }]
+license = "Apache-2.0"
+authors = [{ name = "Hritesh Kumar Patro", email = "hritesh0214@users.noreply.github.com" }]
 keywords = ["llm", "ollama", "self-hosted", "indic-ai", "agentic", "mcp", "rag"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]

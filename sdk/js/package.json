@@ -1,0 +1,18 @@
+{
+  "name": "acronous",
+  "version": "0.1.0",
+  "description": "JavaScript client for the self-hosted Acronous LLM runtime (model registry, chat, MCP)",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js" },
+  "license": "Apache-2.0",
+  "author": "Hritesh Kumar Patro / Acronous",
+  "keywords": ["llm", "ollama", "self-hosted", "indic-ai", "agentic", "mcp", "rag"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hriteshkumarpatro-design/Acronous-LLM.git"
+  },
+  "homepage": "https://github.com/hriteshkumarpatro-design/Acronous-LLM#readme",
+  "engines": { "node": ">=18" },
+  "files": ["index.js", "README.md"]
+}

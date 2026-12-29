@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acronous"
+version = "0.1.0"
+description = "Self-hosted, benchmark-driven open-source LLM runtime with MCP and auto-upgrading Ollama models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Hritesh Kumar Patro", email = "acronous@acronous.com" }]
+keywords = ["llm", "ollama", "self-hosted", "indic-ai", "agentic", "mcp", "rag"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["httpx"]
+
+[project.optional-dependencies]
+brain = ["fastapi", "uvicorn", "pydantic", "requests", "beautifulsoup4", "lxml", "pillow", "numpy", "openai"]
+torch = ["torch"]
+
+[project.urls]
+Homepage = "https://github.com/hriteshkumarpatro-design/Acronous-LLM"
+Documentation = "https://github.com/hriteshkumarpatro-design/Acronous-LLM/tree/main/docs"
+
+[tool.setuptools]
+packages = ["acronous_llm", "acronous_llm.core", "acronous_llm.neural", "acronous_llm.agents", "acronous_llm.agentic"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+acronous_llm = ["model_catalog.json", "MODEL_REGISTRY.md"]

@@ -1,0 +1,111 @@
+openapi: 3.1.0
+info:
+  title: Acronous AI Brain API
+  version: 0.1.0
+  description: |
+    Private-VPS-first Acronous brain endpoints. Every route except /health and
+    /v1/wakeup requires header X-Acronous-Internal-Key. Public traffic is
+    expected to go through a trusted gateway Worker that injects that secret.
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+servers:
+  - url: https://brain.acronous.com
+    description: Private brain gateway
+security:
+  - AcronousInternalKey: []
+
+paths:
+  /health:
+    get:
+      summary: Liveness probe (no auth)
+      responses:
+        "200": { description: OK }
+  /v1/models/active:
+    get:
+      summary: Current auto-selected model map and installed Ollama tags
+      responses:
+        "200":
+          description: Active roles, scores, installed list
+          content:
+            application/json:
+              example:
+                version: 1
+                mode: auto
+                models:
+                  chat: qwen3.5:2b
+                  code: qwen3.5:4b
+                  fast: qwen3.5:2b
+                  vision: qwen2.5vl:7b
+  /v1/models/candidates:
+    get:
+      summary: Catalog + auto-classified installed candidates + policy
+      responses:
+        "200": { description: Candidate list }
+  /v1/models/scores:
+    get:
+      summary: Measured local CPU benchmark scores
+      responses:
+        "200": { description: Score map }
+  /v1/models/refresh:
+    post:
+      summary: Discover, benchmark at most one challenger, promote if better (background)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                force: { type: boolean, default: false }
+                run_benchmark: { type: boolean, default: true }
+      responses:
+        "200": { description: Refresh started }
+  /v1/models/benchmark:
+    post:
+      summary: Benchmark one installed Ollama model on the fixed local probe set (background)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model]
+              properties:
+                model: { type: string, example: gemma3:4b }
+                role: { type: string, enum: [chat, code, fast, vision], default: chat }
+      responses:
+        "200": { description: Benchmark started }
+  /v1/chat:
+    post:
+      summary: Chat with the brain (learns from the turn)
+      responses:
+        "200": { description: Answer text }
+  /v1/chat/stream:
+    post:
+      summary: SSE streaming chat
+      responses:
+        "200":
+          description: Token stream
+          content:
+            text/event-stream: {}
+  /v1/mcp:
+    post:
+      summary: MCP JSON-RPC 2.0 (initialize / tools/list / tools/call)
+      responses:
+        "200": { description: JSON-RPC response }
+  /v1/agentic/capabilities:
+    get:
+      summary: Agentic capability + VPS folder quota summary
+      responses:
+        "200": { description: Capability map }
+  /v1/agentic/traces:
+    get:
+      summary: Nested span traces (latency, tool spans, token spend)
+      responses:
+        "200": { description: Trace list }
+
+components:
+  securitySchemes:
+    AcronousInternalKey:
+      type: apiKey
+      in: header
+      name: X-Acronous-Internal-Key

@@ -1,0 +1,33 @@
+Acronous LLM — Third-Party Notices and Attribution
+==================================================
+
+Acronous LLM is a self-hosted runtime, system prompt, model registry and
+agentic layer. It does NOT include or claim authorship of foundation-model
+weights in v0.1.
+
+Base models (default and optional)
+----------------------------------
+* Qwen3.5-2B / Qwen3.5-4B / Qwen2.5 / Qwen2.5-Coder / Qwen2.5-VL
+  Copyright Alibaba Cloud / Qwen authors.
+  Licensed under the Apache License, Version 2.0 (verify the exact license
+  on each model card at https://huggingface.co/Qwen before redistribution).
+  Source: https://huggingface.co/Qwen
+* Optional alternatives referenced by model_catalog.json (Gemma, Llama,
+  Phi, DeepSeek, SmolLM) retain their own licenses and copyright notices.
+  Check each base model's license before downloading or redistributing.
+
+Modifications made by Acronous
+------------------------------
+* Custom system prompt (Acronous identity, groundedness and brevity rules).
+* Pinned CPU-safe parameters (temperature, num_ctx, keep_alive, think:false).
+* Benchmark-driven model registry and candidate catalog.
+* Retrieval-augmented generation, knowledge graph, autonomous learning,
+  MCP server/client, and VPS folder workspace.
+
+Apache 2.0 requires that redistributions of derived works retain the base
+model's license and copyright notices and state significant changes. When
+publishing a Modelfile, Ollama push, or Hugging Face model repo, include the
+base model's LICENSE/NOTICE and keep the `LICENSE` block in the Modelfile.
+
+Acronous code license: Apache License 2.0 (see LICENSE).
+Developer: Hritesh Kumar Patro / Acronous (India).

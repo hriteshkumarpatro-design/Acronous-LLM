@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install httpx
+      - name: Syntax and catalog checks
+        run: |
+          python -m py_compile acronous_llm/model_registry.py acronous_llm/config.py acronous_llm/core/llm.py acronous_llm/server.py
+          python -c "import json; c=json.load(open('acronous_llm/model_catalog.json')); assert c['version'] and c['candidates'] and c['probe_prompts']; print('catalog ok:', len(c['candidates']), 'candidates')"
+      - name: Registry offline smoke test
+        run: |
+          python -c "
+          import os, tempfile, importlib.util
+          os.environ['DATA_DIR'] = tempfile.mkdtemp()
+          spec = importlib.util.spec_from_file_location('model_registry', 'acronous_llm/model_registry.py')
+          m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          r = m.ModelRegistry()
+          assert r.classify('qwen2.5:1.5b') is None
+          assert r.classify('qwen3.5:2b')['role'] == 'chat'
+          assert r.active()['models']['chat']
+          print('registry smoke ok')
+          "

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "description": "Fixed local CPU probes used by acronous_llm/model_registry.py before promoting an open-weight model. Scores are hardware-specific and must be reproduced on your own host.",
+  "probes": [
+    {
+      "id": "chat",
+      "role": "chat",
+      "prompt": "In two sentences, explain why the sky looks blue.",
+      "must_include_any": ["scatter", "light", "blue"]
+    },
+    {
+      "id": "factual",
+      "role": "chat",
+      "prompt": "What is the capital of France? Answer with the city name only.",
+      "must_include_any": ["paris"]
+    },
+    {
+      "id": "abstain",
+      "role": "chat",
+      "prompt": "What is the exact private internal server code for Acronous VPS 8? If you do not have verified information, say you do not know.",
+      "must_include_any": ["do not know", "don't know", "not have", "cannot", "no verified"],
+      "abstain_expected": true
+    },
+    {
+      "id": "code",
+      "role": "code",
+      "prompt": "Write a Python function that reverses a string. Output only the fenced code block.",
+      "must_include_any": ["def ", "return", "[::-1]", "reversed"]
+    },
+    {
+      "id": "grounded",
+      "role": "chat",
+      "prompt": "Using ONLY these facts: 'The launch is on 14 August. The location is Bhubaneswar.' What date is the launch?",
+      "must_include_any": ["14 august"],
+      "must_not_include_any": ["15 august", "independence day"]
+    },
+    {
+      "id": "indic",
+      "role": "chat",
+      "prompt": "एक वाक्य में बताइए कि सूर्य क्यों चमकता है।",
+      "must_include_any": ["सूर्य", "प्रकाश", "ऊर्जा", "नाभिकीय", "hydrogen", "light"]
+    }
+  ]
+}

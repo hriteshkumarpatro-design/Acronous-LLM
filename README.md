@@ -51,9 +51,9 @@ It promotes the new model **only if** it passes all gates and beats the champion
 
 | Platform | Artifact |
 |---|---|
-| GitHub | `hriteshkumarpatro-design/Acronous-LLM` |
-| Ollama user library | `ollama run <username>/acronous` (see [docs/PUBLISHING.md](docs/PUBLISHING.md)) |
-| Hugging Face | `Acronous` organization — profile, dataset, CPU demo Space |
+| GitHub | `hriteshkumarpatro-design/Acronous-LLM` (v0.1.0 released) |
+| Ollama user library | **Live:** `ollama run hriteshkumarpatro/acronous` — https://ollama.com/hriteshkumarpatro/acronous |
+| Hugging Face | `Acronous` organization — profile, dataset, CPU demo Space (cards in `hf/`) |
 | Python SDK / API | `GET /v1/models/active`, `/v1/chat`, `/v1/mcp` (see [openapi.yaml](openapi.yaml)) |
 
 ## Documentation

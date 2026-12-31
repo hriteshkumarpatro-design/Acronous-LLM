@@ -20,9 +20,9 @@ tags:
 
 Free CPU-tier Gradio demo of the Acronous self-hosted runtime.
 
-This Space does **not** host model weights. It forwards prompts to the public
-`https://api.acronous.com/v1/chat` endpoint (rate-limited) and displays the
-active model map from `GET /v1/models/active`, with an honest note that
-Acronous v0.1 is a runtime profile over open-weight base models.
+This Space does **not** host model weights. It is a free CPU-tier demo that
+uses the public Acronous API (bring your own `ak_...` API key) and an honest
+note that Acronous v0.1 is a runtime profile over open-weight base models.
+The live Space currently runs the static documentation build.
 
 Source: https://github.com/hriteshkumarpatro-design/Acronous-LLM

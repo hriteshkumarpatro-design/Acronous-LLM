@@ -38,18 +38,19 @@ Add topics `llm`, `ollama`, `self-hosted`, `indic-ai`, `agentic-ai`, `rag`, enab
 
 ## 3. Hugging Face (free)
 1. Log in at https://huggingface.co as `hritesh0214`; use the existing `Acronous` organization namespace where applicable.
-2. **Dataset** → New Dataset `Acronous/indic-folder-instruct` (or `hritesh0214/...`): upload sanitized JSONL from `core/self_trainer.py`, card YAML with `license: apache-2.0`, `language: [en, hi]`, `task_categories: [question-answering]`, provenance and consent policy.
-3. **Space** → New Space `Acronous/acronous-runtime-demo`, SDK Gradio, free CPU tier: call your public API (no GPU / no model hosting), link `models`/`datasets` in README metadata.
+2. **Dataset** — **live:** `Acronous/indic-folder-instruct` currently publishes the fixed evaluation probe set (`probe_prompts.json`) plus the README card, with an automatically maintained Parquet mirror in `refs/convert/parquet` (the parquet-converter bot's email is informational — no action needed). Do **not** upload private conversations; any future instruction-pair snapshot must be sanitized for PII/consent first. Card YAML: `license: apache-2.0`, `language: [en, hi]`, `task_categories: [question-answering]`, plus provenance.
+3. **Space** — **live:** `Acronous/acronous-runtime-demo` is a static documentation Space (no model hosting, no GPU). Upload `hf/space/README.static.md` as `README.md` and `hf/space/index.html`.
 4. **Model** → New Model `Acronous/Acronous-LLM-Profile`: upload `Modelfile`, `model_catalog.json`, `README.md` (copy `hf/README.model.md`), `NOTICE`. YAML: `license: apache-2.0`, `base_model: Qwen/Qwen3.5-2B`, `pipeline_tag: text-generation`, `tags: [ollama, self-hosted, indic, agentic, runtime-profile]`. State clearly that no weights were trained by Acronous in v0.1.
    - Your existing `hritesh0214/acronous-a1` has no model card; consider adding a proper card to it or pointing it to the new profile repo so there is no confusion.
-5. CLI upload (after `huggingface-cli login` with a write token):
+5. Upload with a write token (`pip install -U "huggingface_hub[cli]"`, then `hf auth login` or set `HF_TOKEN`):
    ```powershell
-   huggingface-cli upload Acronous/Acronous-LLM-Profile .\Modelfile
-   huggingface-cli upload Acronous/indic-folder-instruct .\data\clean.jsonl
+   hf upload Acronous/Acronous-LLM-Profile .\Modelfile Modelfile
+   hf upload Acronous/indic-folder-instruct .\hf\README.dataset.md README.md
    ```
+   Model profile repo also carries `README.md` (from `hf/README.model.md`), `MODEL_CARD.md`, `NOTICE`, `model_catalog.json`, `code_runner.py`, `data_analyzer.py`, and `vision_pipeline.py`.
 
 ## 4. Other registrations (completed / prepared)
-- **PyPI — live:** `acronous==0.1.0` at https://pypi.org/project/acronous/0.1.0/ (`python -m build && python -m twine upload dist/*`).
-- **npm — `acronous` JS SDK** in `sdk/js/`: `npm stage publish . --access public`, then `npm stage approve <id>` (npm 2026 staging + 2FA proof-of-presence for new names).
+- **PyPI — live:** `acronous==0.1.1` at https://pypi.org/project/acronous/0.1.1/ (`python -m build && python -m twine upload dist/*`).
+- **npm — `acronous` JS SDK** in `sdk/js/` (`0.1.1` staged): `npm stage publish . --access public`, wait for status `staged`, then a maintainer approves with 2FA proof-of-presence: `npm stage approve <stage-id> --otp <code>` or via the package's **Staged Packages** tab on npmjs.com. A plain automation token cannot approve (the registry returns E404 by design).
 - **Ollama Community Integrations — PR opened:** https://github.com/ollama/ollama/pull/21045
 - **IndiaAI / AIKosh / BHASHINI:** ready-to-paste submission dossier in [INDIA-APPLICATIONS.md](INDIA-APPLICATIONS.md) (requires your OTP + entity documents).

@@ -27,8 +27,14 @@ runtime.
 
 - GitHub: https://github.com/hriteshkumarpatro-design/Acronous-LLM
 - Ollama: `ollama run hriteshkumarpatro/acronous`
-- Dataset: `Acronous/indic-folder-instruct` (coming with the public release)
-- Space: `Acronous/acronous-runtime-demo`
+- Dataset: [`Acronous/indic-folder-instruct`](https://huggingface.co/datasets/Acronous/indic-folder-instruct) — fixed evaluation probes (with automatic Parquet conversion)
+- Space: [`Acronous/acronous-runtime-demo`](https://huggingface.co/spaces/Acronous/acronous-runtime-demo)
+- PyPI: `pip install acronous` · npm: `npm i acronous`
+
+## Runtime highlights
+- Benchmark-driven auto-selecting model registry with CPU-safe gates.
+- RAG + knowledge graph, episodic memory, MCP JSON-RPC 2.0, and a local agentic runtime.
+- Free on-device folder reading/creation for every plan; inline folder analysis is read-only and in-memory, with **no server-side folder storage**.
 
 ## Run locally
 ```bash

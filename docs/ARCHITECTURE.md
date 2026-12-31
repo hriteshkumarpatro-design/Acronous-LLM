@@ -1,6 +1,6 @@
 # Acronous — Private-VPS Agentic Architecture
 
-All runtime intelligence, folder storage, MCP, observability, and workflow automation execute **on your private VPS** (reference host: 24GB RAM / 300GB disk, CPU-only). The VPS is **never a public cloud service**: nginx binds loopback only, the brain publishes only on the Docker gateway, and every origin request requires `X-Acronous-Internal-Key` (fail-closed). Public traffic goes exclusively through gateway Workers that inject that secret; confidential folder storage lives only on the VPS. The developer laptop is used only as a deployment/verification tool.
+All runtime intelligence, MCP, observability, and workflow automation execute **on your private VPS** (reference host: 24GB RAM / 300GB disk, CPU-only). The VPS is **never a public cloud service**: nginx binds loopback only, the brain publishes only on the Docker gateway, and every origin request requires `X-Acronous-Internal-Key` (fail-closed). Public traffic goes exclusively through gateway Workers that inject that secret. There is no server-side folder storage: folders are read/created on the user's own device and only inline text/code is sent for in-memory analysis. The developer laptop is used only as a deployment/verification tool.
 
 ## Brain (`acronous_llm/`)
 | Layer | Default (works on CPU) | Optional self-hosted backend |
@@ -21,6 +21,7 @@ Enable optional services only on larger hardware via `docker compose --profile a
 
 ## Inline Folder Analysis (no public VPS storage)
 - VPS folder storage and creation were removed. The VPS is a private brain/automation layer, never public cloud storage.
+- Every plan, including Free, can read a local folder on the user's device (text/code sent inline to `POST /v1/folder/analyze`) and create a local starter folder directly on-device (ZIP download on web). There is no plan gate and no VPS storage.
 - `POST /v1/agentic/folder/analyze` analyzes inline text/code files in-memory only; no files are written to the VPS.
 
 ## Speed architecture (do not regress)

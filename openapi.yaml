@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Acronous AI Brain API
-  version: 0.1.0
+  version: 0.1.1
   description: |
     Private-VPS-first Acronous brain endpoints. Every route except /health and
     /v1/wakeup requires header X-Acronous-Internal-Key. Public traffic is

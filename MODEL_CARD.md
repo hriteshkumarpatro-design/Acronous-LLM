@@ -18,7 +18,7 @@
 
 ## Intended use
 
-Self-hosted private-VPS assistants, Indic and code-mixed chat, folder intelligence (analysis and creation of real files under strict quotas), RAG-grounded question answering with abstention, MCP tool serving, and agentic workflows. Designed for CPU-only 24GB / 4-core VPS hosting with zero per-call external model costs.
+Self-hosted private-VPS assistants, Indic and code-mixed chat, free on-device folder reading/creation (inline read-only analysis with size/count caps; no server-side folder storage), RAG-grounded question answering with abstention, MCP tool serving, and agentic workflows. Designed for CPU-only 24GB / 4-core VPS hosting with zero per-call external model costs.
 
 ## How it works
 
@@ -55,7 +55,7 @@ Independent third-party benchmark numbers are intentionally omitted; run `POST /
 ## Ethical & safety notes
 
 - The system prompt forbids inventing names, dates, or numbers not present in provided sources and avoids refusal openers while still allowing honest "I don't know" abstention when RAG confidence is low.
-- Folder workspace enforces strict path-traversal protection, quotas, and LRU pruning.
+- On-device folder creation writes only to the user's own device; inline folder analysis is read-only and in-memory, with file-count/size caps and no VPS folder storage.
 - Registry auto-pull is **off by default** (`ACRONOUS_MODEL_AUTO_PULL=false`) to prevent unauthorized downloads or disk exhaustion.
 
 ## Attribution

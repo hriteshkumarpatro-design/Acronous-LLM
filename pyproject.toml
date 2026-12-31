@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "acronous"
-version = "0.1.0"
+version = "0.1.1"
 description = "Self-hosted, benchmark-driven open-source LLM runtime with MCP and auto-upgrading Ollama models"
 readme = "README.md"
 requires-python = ">=3.10"

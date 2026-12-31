@@ -7,7 +7,7 @@
 The Acronous brain is designed as a **private internal service**:
 - All brain routes except `/health` and `/v1/wakeup` require `X-Acronous-Internal-Key` matching `ACRONOUS_INTERNAL_SECRET` (fail-closed when unset).
 - Only trusted gateway Workers should reach the brain; bind the brain to a private Docker gateway or loopback, never a public IP.
-- Folder storage uses path-traversal protection, symlink refusal, per-user quotas and LRU pruning.
+- There is **no server-side folder storage**. Folder reading/creation happens on the user's own device; inline folder analysis is read-only and in-memory, bounded by file-count and size caps.
 - `ACRONOUS_MODEL_AUTO_PULL` is **off by default** to prevent unapproved downloads.
 
 ## Reporting a vulnerability

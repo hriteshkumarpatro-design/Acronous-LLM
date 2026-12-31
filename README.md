@@ -1,6 +1,6 @@
 # Acronous LLM
 
-**Self-hosted, benchmark-driven open-source LLM runtime.** Acronous is a private-VPS-first AI brain that discovers locally installed open-weight Ollama models, benchmarks them on the real host, and automatically promotes the best one — plus RAG, episodic memory, a knowledge graph, MCP, a private folder workspace, and a local agentic runtime.
+**Self-hosted, benchmark-driven open-source LLM runtime.** Acronous is a private-VPS-first AI brain that discovers locally installed open-weight Ollama models, benchmarks them on the real host, and automatically promotes the best one — plus RAG, episodic memory, a knowledge graph, MCP, free on-device folder reading/creation, and a local agentic runtime.
 
 > **Honest lineage:** Acronous does **not** currently train foundation-model weights. It orchestrates open-weight base models (default `qwen3.5:2b`, Apache 2.0) with its own system prompt, benchmark-driven model registry, retrieval, memory, and agentic stack. See [MODEL_CARD.md](MODEL_CARD.md) and [NOTICE](NOTICE).
 
@@ -53,10 +53,10 @@ It promotes the new model **only if** it passes all gates and beats the champion
 
 | Platform | Artifact |
 |---|---|
-| GitHub | `hriteshkumarpatro-design/Acronous-LLM` (v0.1.0 released) |
+| GitHub | `hriteshkumarpatro-design/Acronous-LLM` (source, docs, releases) |
 | Ollama user library | **Live:** `ollama run hriteshkumarpatro/acronous` — https://ollama.com/hriteshkumarpatro/acronous |
 | Hugging Face | `Acronous` org — [model profile](https://huggingface.co/Acronous/Acronous-LLM-Profile), [dataset](https://huggingface.co/datasets/Acronous/indic-folder-instruct), [demo Space](https://huggingface.co/spaces/Acronous/acronous-runtime-demo) |
-| PyPI | [`pip install acronous`](https://pypi.org/project/acronous/0.1.0/) |
+| PyPI | [`pip install acronous`](https://pypi.org/project/acronous/) (v0.1.1) |
 | npm | [`npm i acronous`](https://www.npmjs.com/package/acronous) (JS SDK in `sdk/js/`) |
 | Python SDK / API | `GET /v1/models/active`, `/v1/chat`, `/v1/mcp` (see [openapi.yaml](openapi.yaml)) |
 

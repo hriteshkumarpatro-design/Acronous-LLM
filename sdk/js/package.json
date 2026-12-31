@@ -1,6 +1,6 @@
 {
   "name": "acronous",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JavaScript client for the self-hosted Acronous LLM runtime (model registry, chat, MCP)",
   "type": "module",
   "main": "index.js",

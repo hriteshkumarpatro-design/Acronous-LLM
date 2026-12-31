@@ -51,6 +51,6 @@ Add topics `llm`, `ollama`, `self-hosted`, `indic-ai`, `agentic-ai`, `rag`, enab
 
 ## 4. Other registrations (completed / prepared)
 - **PyPI — live:** `acronous==0.1.1` at https://pypi.org/project/acronous/0.1.1/ (`python -m build && python -m twine upload dist/*`).
-- **npm — `acronous` JS SDK** in `sdk/js/` (`0.1.1` staged): `npm stage publish . --access public`, wait for status `staged`, then a maintainer approves with 2FA proof-of-presence: `npm stage approve <stage-id> --otp <code>` or via the package's **Staged Packages** tab on npmjs.com. A plain automation token cannot approve (the registry returns E404 by design).
+- **npm — live:** `acronous==0.1.1` (JS SDK in `sdk/js/`) at https://www.npmjs.com/package/acronous. Future releases: `npm stage publish . --access public`, wait for status `staged`, then a maintainer approves with 2FA proof-of-presence: `npm stage approve <stage-id> --otp <code>` or at https://www.npmjs.com/settings/hriteshk/staged-packages. A plain automation token cannot approve (the registry returns E404 by design). If an older staged version is approved last, run `npm dist-tag add acronous@<version> latest`.
 - **Ollama Community Integrations — PR opened:** https://github.com/ollama/ollama/pull/21045
 - **IndiaAI / AIKosh / BHASHINI:** ready-to-paste submission dossier in [INDIA-APPLICATIONS.md](INDIA-APPLICATIONS.md) (requires your OTP + entity documents).

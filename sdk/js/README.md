@@ -24,4 +24,6 @@ console.log(models.models);
 
 Ollama one-liner: `ollama run hriteshkumarpatro/acronous`
 
+Python package: `pip install acronous` · Hugging Face: [Acronous org](https://huggingface.co/Acronous)
+
 Apache-2.0 · Built in India by Hritesh Kumar Patro / Acronous.
